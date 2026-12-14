@@ -193,19 +193,53 @@ environments:
           passwordRef: ref+bw://c89613f4-26a9-4356-9e86-b3f600b6f65f/password
         geoMapping:
           mode: map
-          view_x_deg: 1
+          view_x_deg: 69
           image_width_px: 2560
           image_height_px: 1440
-          elevation_m: 0
-          tilt_deg: 0
-          roll_deg: 0
-          heading_deg: 0
-          brown_distortion_k1: 0
-          brown_distortion_k2: 0
-          brown_distortion_k3: 0
+          elevation_m: 6.377173154118608
+          tilt_deg: 72.37069744265938
+          roll_deg: 2.140648090690649
+          heading_deg: 92.89815759331499
+          brown_distortion_k1: -0.6881681831949563
+          brown_distortion_k2: -0.053603808990513216
+          brown_distortion_k3: 0.0
           remove_unmapped_detections: false
           ignore_edge_detections: true
-          mapping_area: null
+          mapping_area: {
+            "coordinates": [
+              [
+                [
+                  10.7831492,
+                  52.4281661
+                ],
+                [
+                  10.7831307,
+                  52.4278524
+                ],
+                [
+                  10.7847885,
+                  52.4277961
+                ],
+                [
+                  10.7848369,
+                  52.4281464
+                ],
+                [
+                  10.7845209,
+                  52.4281478
+                ],
+                [
+                  10.7844609,
+                  52.4281168
+                ],
+                [
+                  10.7831492,
+                  52.4281661
+                ]
+              ]
+            ],
+            "type": "Polygon"
+          }
   msuv2-dzs-pod05:
     values:
       - name: dzs-d42-dieselstrasse
@@ -336,7 +370,7 @@ environments:
 releases:
   - name: sae
     chart: starwitorg/sae
-    version: 14.1.0
+    version: 15.0.1
     namespace: sae
     createNamespace: true
     values:
@@ -364,8 +398,6 @@ releases:
                 drop_frames_if_no_position: True
 
         objectDetector:
-          image:
-            tag: 4.2.1
           customWeights: 
             enabled: true
             imageTag: yolov8m-openvino-static-736x1280
